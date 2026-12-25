@@ -1,0 +1,85 @@
+package com.zhangchen.day5;
+
+public class Nurse {
+    private long id;
+    private String name;
+    private String department;
+    private int completedTasks;
+    private static int totalNurses;
+
+    static {
+        totalNurses = 0;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public static int getTotalNurses() {
+        return totalNurses;
+    }
+
+    public int getCompletedTasks() {
+        return completedTasks;
+    }
+
+    private void validateName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("姓名不能为空");
+        }
+    }
+
+    public void setName(String name) {
+
+        validateName(name);
+
+        this.name = name;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public Nurse(long id, String name, String department, int completedTasks) {
+        this.id = id;
+        setName(name);
+        setDepartment(department);
+        if (completedTasks < 0) {
+            throw new IllegalArgumentException("初始任务数量不能为负数");
+        }
+        this.completedTasks = completedTasks;
+        totalNurses++;
+    }
+
+    public Nurse(long id, String name, String department) {
+        this(id, name, department, 0);
+    }
+
+    public void printInfo() {
+        System.out.println(id + name + department + completedTasks);
+    }
+
+    public void completeTask() {
+        completeTask(1);
+    }
+
+    public void completeTask(int count) {
+
+        if (count <= 0) {
+            System.out.println("禁止传入小于等于0的任务数量");
+            throw new IllegalArgumentException("任务数量必须大于0");
+        }
+
+
+        completedTasks += count;
+    }
+
+}
