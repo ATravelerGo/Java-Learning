@@ -1,5 +1,6 @@
 package com.zhangchen.day10;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.HashSet;
 
@@ -25,4 +26,10 @@ public class Main {
 
         System.out.println("hashSet的size为：" + hashSet.size());
     }
+
+    public static void test() throws IOException {
+        throw new IOException("读取失败");
+    }
+
+
 }
